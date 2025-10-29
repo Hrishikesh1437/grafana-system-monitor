@@ -1,0 +1,104 @@
+version: '3.8'
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    ports:
+      - "9100:9100"
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    ports:
+      - "3000:3000"
+    
+  # retool:
+  #   image: tryretool/retool:latest
+  #   container_name: retool
+  #   ports:
+  #     - "3001:3000"
+  #   environment:
+  #     - NODE_ENV=production
+  #     - LICENSE_KEY=
+  #     - ENCRYPTION_KEY=mysecretkey123
+  #   restart: unless-stopped
+
+# version: '3.8'
+
+# services:
+#   db:
+#     image: postgres:14
+#     container_name: retool-postgres
+#     restart: unless-stopped
+#     environment:
+#       POSTGRES_USER: retool
+#       POSTGRES_PASSWORD: retool
+#       POSTGRES_DB: retool
+#     volumes:
+#       - ./postgres-data:/var/lib/postgresql/data
+
+#   redis:
+#     image: redis:6
+#     container_name: retool-redis
+#     restart: unless-stopped
+
+#   retool:
+#     image: tryretool/retool:latest
+#     container_name: retool
+#     ports:
+#       - "3001:3000"
+#     environment:
+#       - NODE_ENV=production
+#       - ENCRYPTION_KEY=mysecretkey123
+#       - LICENSE_KEY=
+#       - POSTGRES_HOST=db
+#       - POSTGRES_PORT=5432
+#       - POSTGRES_USER=retool
+#       - POSTGRES_PASSWORD=retool
+#       - POSTGRES_DB=retool
+#       - REDIS_URL=redis://redis:6379
+#     depends_on:
+#       - db
+#       - redis
+#     restart: unless-stopped
+
+#   prometheus:
+#     image: prom/prometheus:latest
+#     container_name: prometheus
+#     restart: unless-stopped
+#     volumes:
+#       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+#     ports:
+#       - "9090:9090"
+
+#   node-exporter:
+#     image: prom/node-exporter:latest
+#     container_name: node-exporter
+#     restart: unless-stopped
+#     ports:
+#       - "9100:9100"
+
+#   grafana:
+#     image: grafana/grafana:latest
+#     container_name: grafana
+#     restart: unless-stopped
+#     environment:
+#       - GF_SECURITY_ADMIN_USER=admin
+#       - GF_SECURITY_ADMIN_PASSWORD=admin
+#     ports:
+#       - "3000:3000"
